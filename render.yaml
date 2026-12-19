@@ -1,0 +1,24 @@
+# Render Blueprint: one free Node web service + one free PostgreSQL database.
+# In Render: New → Blueprint → pick this repository → Apply.
+# Render sets PORT automatically and passes the database's internal URL as DATABASE_URL.
+databases:
+  - name: overgrow-db
+    plan: free
+    databaseName: overgrow
+    user: overgrow
+
+services:
+  - type: web
+    name: overgrow
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: overgrow-db
+          property: connectionString
+      - key: NODE_VERSION
+        value: 24.22.1
