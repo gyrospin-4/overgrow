@@ -1232,7 +1232,7 @@ class OvergrowApp {
       lobby.players.forEach((player, index) => {
         const mine = player.id === myId;
         html += `<li class="wait-player${mine ? ' is-you' : ''}">
-          <span class="wait-rank">${String(index + 2).padStart(2, '0')}</span>
+          <span class="wait-rank">${String(index + 1).padStart(2, '0')}</span>
           <span class="wait-name">${escapeHtml(player.name)}</span>
           ${mine ? '<em>You</em>' : '<em class="wait-human">Player</em>'}
         </li>`;
